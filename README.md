@@ -178,7 +178,6 @@ We welcome contributions from the AI and automation community! Here's how you ca
 
 Join our vibrant community of AI builders and automation enthusiasts:
 
-- **Telegram**: [@prodevopsguy](https://t.me/prodevopsguy)
 - **GitHub**: [@AlainKwishima](https://github.com/AlainKwishima)
 - **X (Twitter)**: [@AlainKwishima](https://x.com/AlainKwishima)
 - **Instagram**: [@AlainKwishima](https://instagram.com/AlainKwishima)
