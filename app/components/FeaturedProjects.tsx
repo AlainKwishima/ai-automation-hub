@@ -1,0 +1,246 @@
+'use client';
+
+import { Card } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { ArrowRight, Code2, GitBranch, Terminal, Database, Cloud } from "lucide-react";
+import { cn } from "@/lib/utils";
+import { motion } from "framer-motion";
+import Link from "next/link";
+
+export default function FeaturedProjects() {
+  const fadeInUp = {
+    initial: { opacity: 0, y: 20 },
+    animate: { opacity: 1, y: 0 },
+    transition: { duration: 0.5 }
+  };
+
+  const staggerContainer = {
+    animate: {
+      transition: {
+        staggerChildren: 0.1
+      }
+    }
+  };
+
+  return (
+    <section className="py-16 md:py-24 px-4 overflow-hidden relative">
+      {/* Background Effects */}
+      <div className="absolute inset-0 -z-10">
+        <div className="absolute inset-0 bg-[linear-gradient(to_right,#4f4f4f2e_1px,transparent_1px),linear-gradient(to_bottom,#4f4f4f2e_1px,transparent_1px)] bg-[size:14px_24px] [mask-image:radial-gradient(ellipse_80%_50%_at_50%_0%,#000_70%,transparent_110%)]"></div>
+        <div className="absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-primary/5 to-transparent" />
+        <div className="absolute inset-y-0 right-0 w-1/3 bg-gradient-to-l from-primary/5 to-transparent" />
+      </div>
+      <div className="absolute left-0 right-0 top-1/2 -z-10 h-[400px] w-full">
+        <div className="absolute left-1/4 w-[500px] h-[500px] bg-blue-500/20 rounded-full blur-[120px] opacity-50 -translate-y-1/2 animate-pulse"></div>
+        <div className="absolute right-1/4 w-[500px] h-[500px] bg-purple-500/20 rounded-full blur-[120px] opacity-50 -translate-y-1/2 animate-pulse delay-700"></div>
+      </div>
+
+      <div className="container mx-auto">
+        <div className="flex flex-col md:flex-row gap-8 md:gap-16 items-start">
+          {/* Main Content */}
+          <motion.div 
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.8 }}
+            className="flex-1 space-y-8 md:space-y-12"
+          >
+            <div>
+              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 border border-primary/20 backdrop-blur-sm mb-6">
+                <Code2 className="h-4 w-4 text-primary" />
+                <span className="text-sm font-medium text-primary">AI & Automation Projects</span>
+              </div>
+              
+              <h2 className="text-3xl md:text-5xl font-bold mb-4 bg-clip-text text-transparent bg-gradient-to-r from-foreground via-foreground/80 to-foreground/50">
+                What will you automate?
+              </h2>
+              <p className="text-lg md:text-xl text-muted-foreground">
+                Build and deploy intelligent automation solutions. Learn by building.
+              </p>
+            </div>
+
+            <motion.div 
+              variants={staggerContainer}
+              initial="initial"
+              whileInView="animate"
+              viewport={{ once: true }}
+              className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8"
+            >
+              <motion.div variants={fadeInUp}>
+                <Card className="group relative overflow-hidden border border-border/50 bg-gradient-to-b from-background/50 to-background/80 backdrop-blur-sm shadow-md hover:shadow-lg hover:shadow-primary/5 hover:border-primary transition-all duration-300">
+                  <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
+                  <div className="p-6 md:p-8 relative">
+                    <div className="flex items-center gap-3 mb-6">
+                      <div className="size-12 rounded-lg bg-primary/10 flex items-center justify-center group-hover:scale-110 transition-transform">
+                        <Terminal className="h-6 w-6 text-primary" />
+                      </div>
+                      <div>
+                        <span className="text-sm font-medium text-primary">AI Workflow</span>
+                        <h3 className="text-xl font-semibold mt-1 group-hover:text-primary transition-colors">Smart Automation Bot</h3>
+                      </div>
+                    </div>
+                    <p className="text-muted-foreground text-sm mb-6">Build an intelligent automation bot that learns and adapts to your workflow patterns.</p>
+                    <Button variant="ghost" className="group/btn px-0 hover:bg-transparent">
+                      <span className="text-muted-foreground group-hover:text-primary transition-colors">View Project</span>
+                      <ArrowRight className="h-4 w-4 ml-2 transition-transform group-hover/btn:translate-x-1" />
+                    </Button>
+                  </div>
+                </Card>
+              </motion.div>
+
+              <motion.div variants={fadeInUp}>
+                <Card className="group relative overflow-hidden border border-border/50 bg-gradient-to-b from-background/50 to-background/80 backdrop-blur-sm shadow-md hover:shadow-lg hover:shadow-primary/5 hover:border-primary transition-all duration-300">
+                  <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
+                  <div className="p-6 md:p-8 relative">
+                    <div className="flex items-center gap-3 mb-6">
+                      <div className="size-12 rounded-lg bg-primary/10 flex items-center justify-center group-hover:scale-110 transition-transform">
+                        <Cloud className="h-6 w-6 text-primary" />
+                      </div>
+                      <div>
+                        <span className="text-sm font-medium text-primary">No-Code AI Platform</span>
+                        <h3 className="text-xl font-semibold mt-1 group-hover:text-primary transition-colors">Visual AI Builder</h3>
+                      </div>
+                    </div>
+                    <p className="text-muted-foreground text-sm mb-6">Create drag-and-drop AI workflows without coding using visual automation tools.</p>
+                    <Button variant="ghost" className="group/btn px-0 hover:bg-transparent">
+                      <span className="text-muted-foreground group-hover:text-primary transition-colors">View Project</span>
+                      <ArrowRight className="h-4 w-4 ml-2 transition-transform group-hover/btn:translate-x-1" />
+                    </Button>
+                  </div>
+                </Card>
+              </motion.div>
+            </motion.div>
+
+            <motion.div 
+              variants={fadeInUp}
+              initial="initial"
+              whileInView="animate"
+              viewport={{ once: true }}
+              className="pt-4 md:pt-6"
+            >
+              <Link href="/404" target="_blank" rel="noopener noreferrer">
+                <Button 
+                  className="group relative overflow-hidden" 
+                  variant="outline"
+                  size="lg"
+                >
+                  <span className="relative z-10 flex items-center">
+                    View All Automations
+                    <ArrowRight className="h-4 w-4 ml-2 transition-transform group-hover:translate-x-1" />
+                  </span>
+                  <span className="absolute inset-0 bg-primary/10 transform translate-y-[101%] transition-transform group-hover:translate-y-0" />
+                </Button>
+              </Link>
+            </motion.div>
+          </motion.div>
+
+          {/* Terminal Preview */}
+          <motion.div 
+            initial={{ opacity: 0, x: 20 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.8, delay: 0.2 }}
+            className="w-full md:w-[450px] space-y-6 md:space-y-8"
+          >
+            <Card className="border border-border/50 bg-gradient-to-b from-background/50 to-background/80 backdrop-blur-sm shadow-md overflow-hidden">
+              <div className="p-4 md:p-6 font-mono text-sm bg-muted/20">
+                <div className="flex items-center gap-2 text-muted-foreground mb-6">
+                  <span className="size-3 rounded-full bg-red-500/80"></span>
+                  <span className="size-3 rounded-full bg-yellow-500/80"></span>
+                  <span className="size-3 rounded-full bg-green-500/80"></span>
+                  <span className="text-xs ml-2 text-muted-foreground">Terminal</span>
+                </div>
+                <div className="space-y-2">
+                  <p><span className="text-blue-400">$</span> ai status --workflows</p>
+                  <div className="bg-muted/10 rounded-md p-3 my-3">
+                    <p className="text-muted-foreground font-medium mb-2">WORKFLOW                 STATUS    EFFICIENCY   UPTIME</p>
+                    <p className="text-emerald-400">email-automation-bot     Active    95%         2m</p>
+                    <p className="text-emerald-400">data-processor-ai        Active    98%         1m</p>
+                    <p className="text-emerald-400">smart-scheduler          Active    92%         5m</p>
+                  </div>
+                  <p><span className="text-blue-400">$</span> <span className="animate-pulse">█</span></p>
+                </div>
+              </div>
+            </Card>
+
+            <Card className="border border-border/50 bg-gradient-to-b from-background/50 to-background/80 backdrop-blur-sm shadow-md p-6">
+              <div className="flex items-start gap-4">
+                <div className="size-10 rounded-full bg-emerald-500/10 flex items-center justify-center ring-2 ring-emerald-500/20">
+                  <span className="text-sm font-medium text-emerald-500">S</span>
+                </div>
+                <div className="flex-1">
+                  <p className="text-sm font-medium mb-2">AI System Status</p>
+                  <div className="space-y-3">
+                    <div className="inline-block rounded-lg bg-muted/20 px-4 py-2 backdrop-blur-sm">
+                      <p className="text-sm">All AI workflows are running successfully. System intelligence: 100%</p>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <div className="size-2 rounded-full bg-emerald-500 animate-pulse" />
+                      <span className="text-xs text-muted-foreground">Live Status</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </Card>
+
+            <Card className="border border-border/50 bg-gradient-to-b from-background/50 to-background/80 backdrop-blur-sm shadow-md p-6">
+              <div className="space-y-4">
+                <div className="flex items-center justify-between">
+                  <h3 className="font-semibold">AI Performance Metrics</h3>
+                  <span className="text-xs text-emerald-400 bg-emerald-500/10 px-2 py-1 rounded-full">Healthy</span>
+                </div>
+                <div className="space-y-3">
+                  <div>
+                    <div className="flex justify-between text-sm mb-1">
+                      <span className="text-muted-foreground">AI Processing</span>
+                      <span>45%</span>
+                    </div>
+                    <div className="h-1.5 bg-muted/20 rounded-full overflow-hidden">
+                      <motion.div
+                        initial={{ width: 0 }}
+                        whileInView={{ width: "45%" }}
+                        viewport={{ once: true }}
+                        transition={{ duration: 1, delay: 0.5 }}
+                        className="h-full bg-blue-500/80 rounded-full"
+                      />
+                    </div>
+                  </div>
+                  <div>
+                    <div className="flex justify-between text-sm mb-1">
+                      <span className="text-muted-foreground">Model Memory</span>
+                      <span>68%</span>
+                    </div>
+                    <div className="h-1.5 bg-muted/20 rounded-full overflow-hidden">
+                      <motion.div
+                        initial={{ width: 0 }}
+                        whileInView={{ width: "68%" }}
+                        viewport={{ once: true }}
+                        transition={{ duration: 1, delay: 0.6 }}
+                        className="h-full bg-purple-500/80 rounded-full"
+                      />
+                    </div>
+                  </div>
+                  <div>
+                    <div className="flex justify-between text-sm mb-1">
+                      <span className="text-muted-foreground">API Calls</span>
+                      <span>32%</span>
+                    </div>
+                    <div className="h-1.5 bg-muted/20 rounded-full overflow-hidden">
+                      <motion.div
+                        initial={{ width: 0 }}
+                        whileInView={{ width: "32%" }}
+                        viewport={{ once: true }}
+                        transition={{ duration: 1, delay: 0.7 }}
+                        className="h-full bg-emerald-500/80 rounded-full"
+                      />
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </Card>
+          </motion.div>
+        </div>
+      </div>
+    </section>
+  );
+} 
